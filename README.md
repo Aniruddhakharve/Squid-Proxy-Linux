@@ -285,7 +285,7 @@ cockpit dhcpv6-client http squid ssh
 
 ## Troubleshooting
 
-Full troubleshooting notes are documented in [`docs/squid-lab-guide.md#troubleshooting--real-world-notes`](docs/squid-lab-guide.md#troubleshooting--real-world-notes).
+Full troubleshooting notes are documented in [`docs/squid-lab-guide.md#common-issues--quick-fixes`](docs/squid-lab-guide.md#common-issues--quick-fixes).
 
 | Symptom | Root Cause | Verified Resolution |
 | :--- | :--- | :--- |
