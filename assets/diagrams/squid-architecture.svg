@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 400" role="img" aria-labelledby="t1 d1">
+  <title id="t1">Squid Forward Proxy Architecture on CentOS Stream 10</title>
+  <desc id="d1">Animated traffic flow from LAN Client VM (192.168.93.130) over TCP port 3128 through firewalld and Squid 6.10 on Alpha (192.168.93.131) with basic_ncsa_auth and ACL filtering to the Internet and centralized access.log auditing.</desc>
+  <defs>
+    <filter id="glow1" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1 L10 5 L0 9 Z" fill="#58a6ff"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1 L10 5 L0 9 Z" fill="#d29922"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1 L10 5 L0 9 Z" fill="#3fb950"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1 L10 5 L0 9 Z" fill="#39c5cf"/>
+    </marker>
+  </defs>
+
+  <rect width="1100" height="400" rx="14" fill="#0d1117"/>
+  <text x="32" y="38" fill="#f0f6fc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="19" font-weight="700">Squid Forward Proxy Architecture — CentOS Stream 10 (Host: Alpha)</text>
+  <text x="32" y="58" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12">TCP :3128  |  firewalld  |  Squid 6.10  |  basic_ncsa_auth  |  Domain ACLs  |  access.log</text>
+
+  <circle cx="1012" cy="34" r="5" fill="#3fb950">
+    <animate attributeName="opacity" values="1;0.25;1" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <text x="1024" y="38" fill="#3fb950" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="700">ACTIVE</text>
+
+  <!-- Proxy Server Boundary -->
+  <rect x="242" y="78" width="546" height="300" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="258" y="100" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">CentOS Stream 10 Proxy Server — Alpha (192.168.93.131/24 • ens33 • Kernel 6.12)</text>
+
+  <!-- Card 1: LAN Client -->
+  <rect x="24" y="135" width="166" height="168" rx="10" fill="#161b22" stroke="#58a6ff" stroke-width="1.6"/>
+  <rect x="34" y="142" width="146" height="4" rx="2" fill="#58a6ff"/>
+  <text x="107" y="172" text-anchor="middle" fill="#f0f6fc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="14" font-weight="700">LAN Client VM</text>
+  <text x="107" y="196" text-anchor="middle" fill="#58a6ff" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">192.168.93.130</text>
+  <text x="107" y="218" text-anchor="middle" fill="#c9d1d9" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11">Firefox &amp; curl</text>
+  <text x="107" y="242" text-anchor="middle" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">Proxy :3128</text>
+  <text x="107" y="264" text-anchor="middle" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">User: proxyuser</text>
+
+  <!-- Card 2: firewalld -->
+  <rect x="262" y="135" width="168" height="168" rx="10" fill="#161b22" stroke="#d29922" stroke-width="1.6"/>
+  <rect x="272" y="142" width="148" height="4" rx="2" fill="#d29922"/>
+  <text x="346" y="172" text-anchor="middle" fill="#f0f6fc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="14" font-weight="700">firewalld</text>
+  <text x="346" y="196" text-anchor="middle" fill="#e3b341" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">service: squid</text>
+  <text x="346" y="218" text-anchor="middle" fill="#c9d1d9" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11">Allows 3128/tcp</text>
+  <text x="346" y="242" text-anchor="middle" fill="#8b949e" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11">Persistent zone rule</text>
+  <text x="346" y="264" text-anchor="middle" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">cockpit • http • squid • ssh</text>
+
+  <!-- Card 3: Squid Daemon -->
+  <rect x="498" y="118" width="268" height="240" rx="10" fill="#161b22" stroke="#a371f7" stroke-width="1.6"/>
+  <rect x="508" y="125" width="248" height="4" rx="2" fill="#a371f7"/>
+  <text x="632" y="152" text-anchor="middle" fill="#f0f6fc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="14" font-weight="700">squid.service (v6.10)</text>
+  <text x="632" y="172" text-anchor="middle" fill="#d2a8ff" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">*:3128  |  squid-1 worker</text>
+  <line x1="518" y1="186" x2="746" y2="186" stroke="#30363d" stroke-width="1"/>
+  <text x="632" y="208" text-anchor="middle" fill="#ffa198" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">1. deny blocked_sites (403)</text>
+  <text x="632" y="228" text-anchor="middle" fill="#7ee787" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">2. allow lab_net authenticated</text>
+  <text x="632" y="248" text-anchor="middle" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">3. deny all (default fail-closed)</text>
+  <line x1="518" y1="262" x2="746" y2="262" stroke="#30363d" stroke-width="1"/>
+  <text x="632" y="284" text-anchor="middle" fill="#58a6ff" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">basic_ncsa_auth</text>
+  <text x="632" y="304" text-anchor="middle" fill="#c9d1d9" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">/etc/squid/passwd (640 root:squid)</text>
+  <text x="632" y="324" text-anchor="middle" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">SELinux: squid_conf_t Enforcing</text>
+
+  <!-- Card 4: Upstream Internet -->
+  <rect x="832" y="114" width="240" height="116" rx="10" fill="#161b22" stroke="#3fb950" stroke-width="1.6"/>
+  <rect x="842" y="121" width="220" height="4" rx="2" fill="#3fb950"/>
+  <text x="952" y="148" text-anchor="middle" fill="#f0f6fc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="14" font-weight="700">Upstream Internet</text>
+  <text x="952" y="172" text-anchor="middle" fill="#7ee787" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">HIER_DIRECT (HTTP/HTTPS)</text>
+  <text x="952" y="192" text-anchor="middle" fill="#c9d1d9" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">TCP_TUNNEL/200 (:443)</text>
+  <text x="952" y="212" text-anchor="middle" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">www.google.com • mozilla</text>
+
+  <!-- Card 5: Audit Logs -->
+  <rect x="832" y="250" width="240" height="116" rx="10" fill="#161b22" stroke="#39c5cf" stroke-width="1.6"/>
+  <rect x="842" y="257" width="220" height="4" rx="2" fill="#39c5cf"/>
+  <text x="952" y="284" text-anchor="middle" fill="#f0f6fc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="14" font-weight="700">Centralized Audit Log</text>
+  <text x="952" y="308" text-anchor="middle" fill="#56d4dd" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">/var/log/squid/access.log</text>
+  <text x="952" y="328" text-anchor="middle" fill="#c9d1d9" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11">Logs IP, status &amp; proxyuser</text>
+  <text x="952" y="348" text-anchor="middle" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">logfile-daemon active</text>
+
+  <!-- Animated Flow Lines -->
+  <path d="M 190 218 L 256 218" stroke="#58a6ff" stroke-width="2.5" stroke-dasharray="6 5" fill="none" marker-end="url(#arr-blue)">
+    <animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.2s" repeatCount="indefinite"/>
+  </path>
+  <path d="M 430 218 L 492 218" stroke="#d29922" stroke-width="2.5" stroke-dasharray="6 5" fill="none" marker-end="url(#arr-amber)">
+    <animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.2s" repeatCount="indefinite"/>
+  </path>
+  <path d="M 766 184 L 826 168" stroke="#3fb950" stroke-width="2.5" stroke-dasharray="6 5" fill="none" marker-end="url(#arr-green)">
+    <animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.2s" repeatCount="indefinite"/>
+  </path>
+  <path d="M 766 286 L 826 304" stroke="#39c5cf" stroke-width="2.5" stroke-dasharray="6 5" fill="none" marker-end="url(#arr-teal)">
+    <animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.2s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Glowing packets -->
+  <circle r="4.5" fill="#58a6ff" filter="url(#glow1)" opacity="0">
+    <animateMotion dur="1.8s" repeatCount="indefinite" path="M 190 218 L 256 218"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="1.8s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="4.5" fill="#e3b341" filter="url(#glow1)" opacity="0">
+    <animateMotion dur="1.8s" begin="0.4s" repeatCount="indefinite" path="M 430 218 L 492 218"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="1.8s" begin="0.4s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="4.5" fill="#3fb950" filter="url(#glow1)" opacity="0">
+    <animateMotion dur="2s" begin="0.8s" repeatCount="indefinite" path="M 766 184 L 826 168"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="2s" begin="0.8s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="4.5" fill="#39c5cf" filter="url(#glow1)" opacity="0">
+    <animateMotion dur="2s" begin="1s" repeatCount="indefinite" path="M 766 286 L 826 304"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="2s" begin="1s" repeatCount="indefinite"/>
+  </circle>
+</svg>

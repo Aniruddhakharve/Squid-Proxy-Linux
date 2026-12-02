@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="Squid Proxy Server">
+  <rect width="256" height="256" rx="60" fill="#242938" />
+  
+  <path d="M128 38 C98 38 78 64 78 96 C78 118 90 132 104 140 L152 140 C166 132 178 118 178 96 C178 64 158 38 128 38 Z" fill="#38bdf8" />
+  <circle cx="110" cy="96" r="10" fill="#0f172a" />
+  <circle cx="146" cy="96" r="10" fill="#0f172a" />
+  <circle cx="113" cy="93" r="3.5" fill="#f8fafc" />
+  <circle cx="149" cy="93" r="3.5" fill="#f8fafc" />
+  
+  <path d="M98 140 C92 162 78 168 74 182" stroke="#38bdf8" stroke-width="11" stroke-linecap="round" fill="none" />
+  <path d="M118 142 C116 162 110 170 108 184" stroke="#7dd3fc" stroke-width="11" stroke-linecap="round" fill="none" />
+  <path d="M138 142 C140 162 146 170 148 184" stroke="#7dd3fc" stroke-width="11" stroke-linecap="round" fill="none" />
+  <path d="M158 140 C164 162 178 168 182 182" stroke="#38bdf8" stroke-width="11" stroke-linecap="round" fill="none" />
+  
+  <text x="128" y="226" text-anchor="middle" fill="#f8fafc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="34" font-weight="800" letter-spacing="2">SQUID</text>
+</svg>

@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 400" role="img" aria-labelledby="t2 d2">
+  <title id="t2">Squid Top-to-Bottom ACL and Basic Authentication Decision Flow</title>
+  <desc id="d2">Three evaluation lanes illustrating Squid first-match-wins ACL processing: blocked domains return 403 Forbidden, unauthenticated requests return 407 Proxy Authentication Required, and authenticated lab_net requests succeed with 200 OK.</desc>
+  <defs>
+    <filter id="glow2" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="a2-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1 L10 5 L0 9 Z" fill="#f85149"/>
+    </marker>
+    <marker id="a2-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1 L10 5 L0 9 Z" fill="#d29922"/>
+    </marker>
+    <marker id="a2-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1 L10 5 L0 9 Z" fill="#3fb950"/>
+    </marker>
+  </defs>
+
+  <rect width="1100" height="400" rx="14" fill="#0d1117"/>
+  <text x="32" y="36" fill="#f0f6fc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="19" font-weight="700">Squid ACL Evaluation &amp; Basic Authentication Pipeline (First Match Wins)</text>
+  <text x="32" y="56" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12">/etc/squid/squid.conf  |  /etc/squid/blocked_domains.txt  |  basic_ncsa_auth (/etc/squid/passwd)</text>
+
+  <circle cx="994" cy="32" r="5" fill="#a371f7">
+    <animate attributeName="opacity" values="1;0.3;1" dur="2.1s" repeatCount="indefinite"/>
+  </circle>
+  <text x="1006" y="36" fill="#d2a8ff" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="700">ENFORCED</text>
+
+  <!-- Lane 1: Blocked Domain -> 403 -->
+  <rect x="28" y="74" width="1044" height="92" rx="10" fill="#161b22" fill-opacity="0.45" stroke="#30363d" stroke-width="1"/>
+  <rect x="42" y="88" width="230" height="64" rx="8" fill="#161b22" stroke="#f85149" stroke-width="1.5"/>
+  <rect x="52" y="93" width="210" height="3" rx="1.5" fill="#f85149"/>
+  <text x="157" y="116" text-anchor="middle" fill="#f0f6fc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13" font-weight="700">Request: Blocked Domain</text>
+  <text x="157" y="136" text-anchor="middle" fill="#ffa198" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">.example.com • .facebook.com</text>
+
+  <rect x="352" y="88" width="320" height="64" rx="8" fill="#161b22" stroke="#f85149" stroke-width="1.5"/>
+  <rect x="362" y="93" width="300" height="3" rx="1.5" fill="#f85149"/>
+  <text x="512" y="116" text-anchor="middle" fill="#f0f6fc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13" font-weight="700">Rule 1: http_access deny blocked_sites</text>
+  <text x="512" y="136" text-anchor="middle" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">Matches dstdomain blocklist first</text>
+
+  <rect x="752" y="88" width="304" height="64" rx="8" fill="#161b22" stroke="#f85149" stroke-width="1.5"/>
+  <rect x="762" y="93" width="284" height="3" rx="1.5" fill="#f85149"/>
+  <text x="904" y="116" text-anchor="middle" fill="#f85149" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13" font-weight="700">HTTP 403 Forbidden</text>
+  <text x="904" y="136" text-anchor="middle" fill="#c9d1d9" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">TCP_DENIED/403 • ERR_ACCESS_DENIED</text>
+
+  <path d="M 272 120 L 346 120" stroke="#f85149" stroke-width="2.2" stroke-dasharray="6 5" fill="none" marker-end="url(#a2-red)">
+    <animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.3s" repeatCount="indefinite"/>
+  </path>
+  <path d="M 672 120 L 746 120" stroke="#f85149" stroke-width="2.2" stroke-dasharray="6 5" fill="none" marker-end="url(#a2-red)">
+    <animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.3s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Lane 2: Missing Credentials -> 407 -->
+  <rect x="28" y="180" width="1044" height="92" rx="10" fill="#161b22" fill-opacity="0.45" stroke="#30363d" stroke-width="1"/>
+  <rect x="42" y="194" width="230" height="64" rx="8" fill="#161b22" stroke="#d29922" stroke-width="1.5"/>
+  <rect x="52" y="199" width="210" height="3" rx="1.5" fill="#d29922"/>
+  <text x="157" y="222" text-anchor="middle" fill="#f0f6fc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13" font-weight="700">Unauthenticated Request</text>
+  <text x="157" y="242" text-anchor="middle" fill="#e3b341" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">No Proxy-Authorization header</text>
+
+  <rect x="352" y="194" width="320" height="64" rx="8" fill="#161b22" stroke="#d29922" stroke-width="1.5"/>
+  <rect x="362" y="199" width="300" height="3" rx="1.5" fill="#d29922"/>
+  <text x="512" y="222" text-anchor="middle" fill="#f0f6fc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13" font-weight="700">Rule 2: proxy_auth REQUIRED</text>
+  <text x="512" y="242" text-anchor="middle" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">Challenges client with Basic realm</text>
+
+  <rect x="752" y="194" width="304" height="64" rx="8" fill="#161b22" stroke="#d29922" stroke-width="1.5"/>
+  <rect x="762" y="199" width="284" height="3" rx="1.5" fill="#d29922"/>
+  <text x="904" y="222" text-anchor="middle" fill="#e3b341" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13" font-weight="700">HTTP 407 Auth Required</text>
+  <text x="904" y="242" text-anchor="middle" fill="#c9d1d9" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">TCP_DENIED/407 • Browser Prompt</text>
+
+  <path d="M 272 226 L 346 226" stroke="#d29922" stroke-width="2.2" stroke-dasharray="6 5" fill="none" marker-end="url(#a2-amber)">
+    <animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.3s" repeatCount="indefinite"/>
+  </path>
+  <path d="M 672 226 L 746 226" stroke="#d29922" stroke-width="2.2" stroke-dasharray="6 5" fill="none" marker-end="url(#a2-amber)">
+    <animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.3s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Lane 3: Valid lab_net + proxyuser -> 200 -->
+  <rect x="28" y="286" width="1044" height="92" rx="10" fill="#161b22" fill-opacity="0.45" stroke="#30363d" stroke-width="1"/>
+  <rect x="42" y="300" width="230" height="64" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+  <rect x="52" y="305" width="210" height="3" rx="1.5" fill="#3fb950"/>
+  <text x="157" y="328" text-anchor="middle" fill="#f0f6fc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13" font-weight="700">Allowed + proxyuser</text>
+  <text x="157" y="348" text-anchor="middle" fill="#7ee787" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">192.168.93.0/24 • google.com</text>
+
+  <rect x="352" y="300" width="320" height="64" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+  <rect x="362" y="305" width="300" height="3" rx="1.5" fill="#3fb950"/>
+  <text x="512" y="328" text-anchor="middle" fill="#f0f6fc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13" font-weight="700">basic_ncsa_auth -&gt; PASS (2h TTL)</text>
+  <text x="512" y="348" text-anchor="middle" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">allow lab_net AND authenticated</text>
+
+  <rect x="752" y="300" width="304" height="64" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+  <rect x="762" y="305" width="284" height="3" rx="1.5" fill="#3fb950"/>
+  <text x="904" y="328" text-anchor="middle" fill="#3fb950" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13" font-weight="700">HTTP 200 / Tunnel Active</text>
+  <text x="904" y="348" text-anchor="middle" fill="#c9d1d9" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">TCP_TUNNEL/200 • Logged: proxyuser</text>
+
+  <path d="M 272 332 L 346 332" stroke="#3fb950" stroke-width="2.2" stroke-dasharray="6 5" fill="none" marker-end="url(#a2-green)">
+    <animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.2s" repeatCount="indefinite"/>
+  </path>
+  <path d="M 672 332 L 746 332" stroke="#3fb950" stroke-width="2.2" stroke-dasharray="6 5" fill="none" marker-end="url(#a2-green)">
+    <animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.2s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Traveling packets on Approved Lane -->
+  <circle r="4" fill="#3fb950" filter="url(#glow2)" opacity="0">
+    <animateMotion dur="2s" repeatCount="indefinite" path="M 272 332 L 346 332"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="4" fill="#3fb950" filter="url(#glow2)" opacity="0">
+    <animateMotion dur="2s" begin="0.8s" repeatCount="indefinite" path="M 672 332 L 746 332"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="2s" begin="0.8s" repeatCount="indefinite"/>
+  </circle>
+</svg>
