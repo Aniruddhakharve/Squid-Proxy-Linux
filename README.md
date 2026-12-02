@@ -290,7 +290,7 @@ Full troubleshooting notes are documented in [`docs/squid-lab-guide.md#common-is
 | Symptom | Root Cause | Verified Resolution |
 | :--- | :--- | :--- |
 | Blocked domains still load via `127.0.0.1:3128` | Default `http_access allow localhost` sits above custom `deny` rules in `squid.conf` | Test through the LAN IP (`192.168.93.131:3128`) or a separate client VM (`192.168.93.130`) |
-| `407 Proxy Authentication Required` | Missing or invalid credentials for `basic_ncsa_auth` | Pass `-U proxyuser:<password>` in `curl` or sign in via Firefox's proxy auth prompt |
+| `407 Proxy Authentication Required` | Missing or invalid credentials for `basic_ncsa_auth` | Pass `-U proxyuser:YOUR_PASSWORD` in `curl` or sign in via Firefox's proxy auth prompt |
 | HTTPS sites bypass Squid in Firefox | **Also use this proxy for HTTPS** checkbox was left unchecked | Enable the HTTPS proxy option so `CONNECT :443` tunnels route through port `3128` |
 | Squid cannot read `/etc/squid/passwd` | Wrong file ownership/permissions or SELinux label mismatch | Run `chown root:squid /etc/squid/passwd && chmod 640 /etc/squid/passwd && restorecon -v /etc/squid/passwd` |
 
